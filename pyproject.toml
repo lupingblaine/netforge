@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netforge"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2,<3","PyYAML>=6","Jinja2>=3.1","rich>=13","streamlit>=1.55,<2","netmiko>=4.4,<5","scrapli>=2026.11.12,<2027","ntc-templates>=9,<10","pysnmp>=7.1,<8","packaging>=23"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+netforge = "netforge.cli:main"
+
+[tool.setuptools.package-data]
+netforge = ["*.yaml","templates/*"]
+
+[tool.setuptools]
+packages = ["netforge"]

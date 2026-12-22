@@ -1,0 +1,22 @@
+hostname {{ hostname }}
+service password-encryption
+aaa new-model
+banner motd #Authorized access only#
+ntp server 192.0.2.10
+logging host 192.0.2.20
+ip access-list standard MGMT
+ permit 192.0.2.0 0.0.0.255
+!
+interface GigabitEthernet0/0
+ description Site uplink
+ ip address {{ ip }} 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/1
+ shutdown
+!
+{% block routing %}{% endblock %}
+line vty 0 4
+ transport input ssh
+ exec-timeout 5 0
+!

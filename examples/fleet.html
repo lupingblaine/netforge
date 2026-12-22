@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>NetForge | Compliance</title>
+<style>body{max-width:900px;margin:4em auto;padding:0 2em;color:#153450;font:16px/1.6 system-ui}header,pre{background:#102d44;color:white;padding:2em;border-radius:12px;white-space:pre-wrap}strong{font-size:2.5em;color:#77ead2}h2{border-bottom:2px solid #dbe9ee}p{overflow-wrap:anywhere}</style>
+<header>NETFORGE &nbsp; / &nbsp; SIMULATION<br><strong>92.91%</strong> weighted compliance<br>12 devices · 7 failures across 147 checks<br>Latest snapshot 2026-12-22T19:30:37.607732+00:00</header>
+<h2>Sites</h2><p>Irvine · 91.49%</p><p>Remote Branch · 97.87%</p><p>Sunnyvale HQ · 89.36%</p>
+<h2>Critical findings</h2><p><b>ir-core</b> · BGP peers established<br><code>10.20.5.2 Active</code></p><p><b>sv-access</b> · VTY permits SSH only<br><code>line vty 0 4 / transport input ssh telnet</code></p><p><b>sv-firewall</b> · Default SNMP communities absent<br><code>snmp-server community public RO</code></p>
+<h2>Golden drift</h2><p><b>ir-access</b> · 1 removed / global · first seen 2026-12-22T19:30:37.607732+00:00</p><p><b>rb-firewall</b> · 1 modified / interfaces · first seen 2026-12-22T19:30:37.607732+00:00</p><p><b>sv-access</b> · 1 modified / global · first seen 2026-12-22T19:30:37.607732+00:00</p><p><b>sv-distribution</b> · 1 removed / global · first seen 2026-12-22T19:30:37.607732+00:00</p><p><b>sv-firewall</b> · 1 added / global · first seen 2026-12-22T19:30:37.607732+00:00</p>
+<h2>Proposed changes</h2>Simulation only. Verify image availability, maintenance window and connectivity before considering operational commands.
+<pre>! ir-access / NF01 / NTP server configured
+configure terminal
+ntp server 192.0.2.10
+end
+! ir-core / NF09 / BGP peers established
+clear ip bgp 10.20.5.2
+! ir-distribution / NF13 / Required ports operational
+configure terminal
+interface GigabitEthernet0/0
+no shutdown
+exit
+end
+! rb-access / NF08 / Minimum firmware installed
+install add file flash:ios-17.9.4.bin activate commit
+! sv-access / NF02 / VTY permits SSH only
+configure terminal
+line vty 0 4
+transport input ssh
+exit
+end
+! sv-distribution / NF01 / NTP server configured
+configure terminal
+ntp server 192.0.2.10
+end
+! sv-firewall / NF03 / Default SNMP communities absent
+configure terminal
+no snmp-server community public
+end</pre></html>

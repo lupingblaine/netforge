@@ -1,0 +1,28 @@
+! ir-access / NF01 / NTP server configured
+configure terminal
+ntp server 192.0.2.10
+end
+! ir-core / NF09 / BGP peers established
+clear ip bgp 10.20.5.2
+! ir-distribution / NF13 / Required ports operational
+configure terminal
+interface GigabitEthernet0/0
+no shutdown
+exit
+end
+! rb-access / NF08 / Minimum firmware installed
+install add file flash:ios-17.9.4.bin activate commit
+! sv-access / NF02 / VTY permits SSH only
+configure terminal
+line vty 0 4
+transport input ssh
+exit
+end
+! sv-distribution / NF01 / NTP server configured
+configure terminal
+ntp server 192.0.2.10
+end
+! sv-firewall / NF03 / Default SNMP communities absent
+configure terminal
+no snmp-server community public
+end

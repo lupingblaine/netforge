@@ -1,0 +1,12 @@
+- {hostname: sv-core, site: Sunnyvale HQ, role: core, index: 1}
+- {hostname: sv-distribution, site: Sunnyvale HQ, role: distribution, index: 2}
+- {hostname: sv-access, site: Sunnyvale HQ, role: access, index: 3}
+- {hostname: sv-firewall, site: Sunnyvale HQ, role: firewall, index: 4}
+- {hostname: ir-core, site: Irvine, role: core, index: 5}
+- {hostname: ir-distribution, site: Irvine, role: distribution, index: 6}
+- {hostname: ir-access, site: Irvine, role: access, index: 7}
+- {hostname: ir-firewall, site: Irvine, role: firewall, index: 8}
+- {hostname: rb-core, site: Remote Branch, role: core, index: 9}
+- {hostname: rb-distribution, site: Remote Branch, role: distribution, index: 10}
+- {hostname: rb-access, site: Remote Branch, role: access, index: 11}
+- {hostname: rb-firewall, site: Remote Branch, role: firewall, index: 12}

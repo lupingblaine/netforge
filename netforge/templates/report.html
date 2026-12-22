@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>NetForge | Compliance</title>
+<style>body{max-width:900px;margin:4em auto;padding:0 2em;color:#153450;font:16px/1.6 system-ui}header,pre{background:#102d44;color:white;padding:2em;border-radius:12px;white-space:pre-wrap}strong{font-size:2.5em;color:#77ead2}h2{border-bottom:2px solid #dbe9ee}p{overflow-wrap:anywhere}</style>
+<header>NETFORGE &nbsp; / &nbsp; SIMULATION<br><strong>{{ score }}%</strong> weighted compliance<br>{{ rows|length }} devices · {{ failed|length }} failures across {{ results|length }} checks<br>Latest snapshot {{ stamp }}</header>
+<h2>Sites</h2>{% for name,value in sites.items() %}<p>{{ name }} · {{ value }}%</p>{% endfor %}
+<h2>Critical findings</h2>{% for x in failed if x.rule.severity=='critical' %}<p><b>{{ x.host }}</b> · {{ x.rule.description }}<br><code>{{ x.evidence }}</code></p>{% else %}None{% endfor %}
+<h2>Golden drift</h2>{% for d in changes if d.diff %}<p><b>{{ d.host }}</b> · {{ d.summary }} · first seen {{ d.first }}</p>{% else %}None{% endfor %}
+<h2>Proposed changes</h2>Simulation only. Verify image availability, maintenance window and connectivity before considering operational commands.
+<pre>{{ plan or 'No changes' }}</pre></html>

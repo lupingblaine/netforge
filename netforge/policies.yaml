@@ -1,0 +1,13 @@
+- {id: NF01, description: NTP server configured, severity: high, scope: all, check: ntp}
+- {id: NF02, description: VTY permits SSH only, severity: critical, scope: all, check: ssh}
+- {id: NF03, description: Default SNMP communities absent, severity: critical, scope: all, check: snmp}
+- {id: NF04, description: AAA enabled, severity: high, scope: all, check: aaa}
+- {id: NF05, description: Login banner present, severity: low, scope: all, check: banner}
+- {id: NF06, description: Remote logging configured, severity: medium, scope: all, check: logging}
+- {id: NF07, description: Unused undescribed ports disabled, severity: medium, scope: all, check: unused}
+- {id: NF08, description: Minimum firmware installed, severity: high, scope: all, check: firmware, minimum: "17.9.4"}
+- {id: NF09, description: BGP peers established, severity: critical, scope: {role: core}, check: bgp}
+- {id: NF10, description: Management ACL present, severity: high, scope: all, check: acl}
+- {id: NF11, description: Password encryption enabled, severity: medium, scope: all, check: encryption}
+- {id: NF12, description: Positive VTY idle timeout, severity: medium, scope: all, check: timeout}
+- {id: NF13, description: Required ports operational, severity: high, scope: all, check: uplink}

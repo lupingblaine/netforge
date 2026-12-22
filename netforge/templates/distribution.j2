@@ -1,0 +1,5 @@
+{% extends "base.j2" %}{% block routing %}
+router ospf 1
+ network {{ ip }} 0.0.0.0 area 0
+!
+{% endblock %}

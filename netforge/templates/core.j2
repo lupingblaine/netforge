@@ -1,0 +1,5 @@
+{% extends "base.j2" %}{% block routing %}
+router bgp {{ asn }}
+ neighbor {{ peer }} remote-as 64500
+!
+{% endblock %}
